@@ -11,9 +11,9 @@ export const site = {
 	placeholder: false,
 	// Put the file in static/ and set e.g. '/cv-dorien-schrijnemakers.pdf'. Hidden while null.
 	cvPdf: null as string | null,
-	// TODO: real profile links. Entries without url are hidden.
+	// Entries without url are hidden.
 	socials: [
-		{ name: 'Instagram', url: '' },
+		{ name: 'Instagram', url: 'https://www.instagram.com/dorienschrijnemakers/' },
 		{ name: 'Vimeo', url: 'https://vimeo.com/user117981737' }
 	],
 	// Shown under the cv heading, for casting.
