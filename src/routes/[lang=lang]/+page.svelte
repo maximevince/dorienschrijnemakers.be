@@ -35,12 +35,12 @@
 
 <div class="hero">
 	<div class="name">
-		<h1>Dorien <span>Schrijne&shy;makers</span></h1>
+		<h1>Dorien <span>Schrijnemakers</span></h1>
 		<p>{t.tagline}</p>
 	</div>
 	<div class="portrait">
 		<div class="sticker">{t.sticker[0]}<br />{t.sticker[1]}</div>
-		<div class="arch"><Picture src={photos[0].src} alt={site.name} eager /></div>
+		<div class="arch"><Picture src={photos[0].src} alt={site.name} eager crop={photos[0].heroCrop} /></div>
 	</div>
 </div>
 
@@ -140,31 +140,31 @@
 	.hero {
 		display: grid;
 		grid-template-columns: 1.25fr 1fr;
-		min-height: 640px;
 		margin-top: 8px;
 	}
 	.name {
-		background: var(--cobalt);
-		color: var(--yellow);
-		padding: 48px 44px;
+		color: var(--cobalt);
+		padding: 32px 32px 32px 0;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
-		border-radius: var(--radius) 0 0 var(--radius);
+		/* The name is sized from this column's width so the surname always fits on one line. */
+		container-type: inline-size;
 	}
 	h1 {
 		font-family: var(--display);
-		font-weight: 400;
-		font-size: clamp(54px, 9.2vw, 138px);
-		line-height: 0.9;
-		letter-spacing: -0.01em;
+		font-weight: 800;
+		letter-spacing: -0.035em;
+		font-size: min(12.2cqi, 104px);
+		line-height: 0.95;
 	}
 	h1 span {
 		display: block;
-		color: var(--white);
+		color: var(--ink);
+		white-space: nowrap;
 	}
 	.name p {
-		color: var(--white);
+		color: var(--ink);
 		font-size: 22px;
 		font-weight: 600;
 		max-width: 26ch;
@@ -173,7 +173,7 @@
 	.portrait {
 		background: var(--pink);
 		position: relative;
-		border-radius: 0 var(--radius) var(--radius) 0;
+		border-radius: var(--radius);
 		display: flex;
 		align-items: flex-end;
 		justify-content: center;
@@ -209,44 +209,42 @@
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 16px;
-		margin-top: 16px;
+		margin-top: 40px;
 	}
 	.tile {
-		border-radius: var(--radius);
-		padding: 26px 26px 22px;
-		min-height: 210px;
+		border-top: 5px solid var(--ink);
+		padding-top: 16px;
+		min-height: 96px;
 		display: flex;
 		flex-direction: column;
-		justify-content: space-between;
+		gap: 12px;
 		text-decoration: none;
-		transition: transform 0.15s;
 	}
 	.tile:hover {
-		transform: translateY(-6px) rotate(-1deg);
+		text-decoration: underline;
+		text-underline-offset: 4px;
 	}
 	.tile b {
 		font-family: var(--display);
-		font-weight: 400;
-		font-size: clamp(22px, 2.7vw, 40px);
+		font-weight: 800;
+		letter-spacing: -0.035em;
+		font-size: clamp(17px, 2vw, 28px);
 		line-height: 1;
-		overflow-wrap: anywhere;
 	}
 	.tile span {
 		font-weight: 600;
 	}
-	.c-yellow {
-		background: var(--yellow);
+	.tile.c-yellow {
+		border-color: var(--yellow);
 	}
-	.c-green {
-		background: var(--green);
-		color: var(--white);
+	.tile.c-green {
+		border-color: var(--green);
 	}
-	.c-pink {
-		background: var(--pink);
+	.tile.c-pink {
+		border-color: var(--rose);
 	}
-	.c-ink {
-		background: var(--ink);
-		color: var(--yellow);
+	.tile.c-ink {
+		border-color: var(--cobalt);
 	}
 
 	.clips {
@@ -287,13 +285,15 @@
 		gap: 24px;
 		align-items: center;
 		padding: 18px 0;
-		border-bottom: 3px solid var(--ink);
+		border-bottom: 1px solid var(--ink);
 	}
 	.cv li:first-child {
-		border-top: 3px solid var(--ink);
+		border-top: 1px solid var(--ink);
 	}
 	.year {
 		font-family: var(--display);
+		font-weight: 800;
+		letter-spacing: -0.035em;
 		font-size: 22px;
 		color: var(--cobalt);
 	}
@@ -323,6 +323,20 @@
 		padding: 5px 14px;
 		border-radius: 99px;
 	}
+	.tag.c-yellow {
+		background: var(--yellow);
+	}
+	.tag.c-green {
+		background: var(--green);
+		color: var(--white);
+	}
+	.tag.c-pink {
+		background: var(--rose);
+	}
+	.tag.c-ink {
+		background: var(--cobalt);
+		color: var(--white);
+	}
 
 	.photos {
 		display: grid;
@@ -342,6 +356,8 @@
 		display: flex;
 		align-items: flex-end;
 		font-family: var(--display);
+		font-weight: 800;
+		letter-spacing: -0.035em;
 		font-size: clamp(16px, 2.7vw, 40px);
 		line-height: 1;
 		text-decoration: none;
@@ -351,10 +367,9 @@
 	}
 
 	.contact {
-		margin-top: 96px;
-		background: var(--yellow);
-		border-radius: var(--radius);
-		padding: 64px 44px;
+		margin-top: 80px;
+		border-top: 5px solid var(--yellow);
+		padding: 48px 0 24px;
 		scroll-margin-top: 8px;
 	}
 	.contact h2 {
@@ -362,6 +377,8 @@
 	}
 	.mail {
 		font-family: var(--display);
+		font-weight: 800;
+		letter-spacing: -0.035em;
 		font-size: clamp(12px, 3.6vw, 52px);
 		overflow-wrap: anywhere;
 		text-decoration-thickness: 0.09em;
@@ -388,11 +405,9 @@
 			min-height: 0;
 		}
 		.name {
-			border-radius: var(--radius) var(--radius) 0 0;
-			padding: 36px 26px;
+			padding: 16px 0 72px;
 		}
 		.portrait {
-			border-radius: 0 0 var(--radius) var(--radius);
 			padding: 56px 32px 0;
 		}
 		.sticker {
@@ -407,11 +422,7 @@
 			gap: 12px;
 		}
 		.tile {
-			padding: 20px 16px;
-			min-height: 170px;
-		}
-		.tile b {
-			font-size: clamp(14px, 4.1vw, 30px);
+			min-height: 84px;
 		}
 		.clips {
 			grid-template-columns: 1fr;
@@ -440,16 +451,8 @@
 			border-radius: 16px;
 		}
 		.contact {
-			margin-top: 72px;
-			padding: 44px 26px;
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.tile {
-			transition: none;
-		}
-		.tile:hover {
-			transform: none;
+			margin-top: 64px;
+			padding: 36px 0 8px;
 		}
 	}
 </style>

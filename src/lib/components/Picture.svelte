@@ -4,12 +4,27 @@
 		src,
 		alt,
 		tone = 'pink',
-		eager = false
-	}: { src: string; alt: string; tone?: 'pink' | 'yellow' | 'blue'; eager?: boolean } = $props();
+		eager = false,
+		crop
+	}: {
+		src: string;
+		alt: string;
+		tone?: 'pink' | 'yellow' | 'blue';
+		eager?: boolean;
+		/** Optional framing: which part stays in view, and a zoom around a fixed point. */
+		crop?: { position?: string; zoom?: number; origin?: string };
+	} = $props();
 </script>
 
 {#if src}
-	<img {src} {alt} loading={eager ? 'eager' : 'lazy'} />
+	<img
+		{src}
+		{alt}
+		loading={eager ? 'eager' : 'lazy'}
+		style:object-position={crop?.position}
+		style:transform={crop?.zoom ? `scale(${crop.zoom})` : undefined}
+		style:transform-origin={crop?.origin}
+	/>
 {:else}
 	<div class="ph {tone}" role="img" aria-label={alt}>
 		<svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMax slice" aria-hidden="true">

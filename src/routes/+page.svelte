@@ -32,8 +32,7 @@
 <style>
 	main {
 		min-height: 100vh;
-		background: var(--cobalt);
-		color: var(--yellow);
+		color: var(--cobalt);
 		display: grid;
 		place-content: center;
 		gap: 32px;
@@ -41,7 +40,8 @@
 	}
 	h1 {
 		font-family: var(--display);
-		font-weight: 400;
+		font-weight: 800;
+		letter-spacing: -0.035em;
 		font-size: clamp(34px, 7vw, 96px);
 		line-height: 0.95;
 	}
@@ -51,8 +51,8 @@
 		gap: 12px;
 	}
 	a {
-		background: var(--white);
-		color: var(--ink);
+		background: var(--ink);
+		color: var(--white);
 		font-weight: 700;
 		padding: 10px 22px;
 		border-radius: 99px;

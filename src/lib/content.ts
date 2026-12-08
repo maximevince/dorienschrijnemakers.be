@@ -187,12 +187,51 @@ export interface Photo {
 	width: number;
 	height: number;
 	caption: string | L10n;
+	/** Framing inside the arch at the top of the homepage, only used for the first photo. */
+	heroCrop?: { position?: string; zoom?: number; origin?: string };
 	/** Photographer. TODO: fill in, hidden while empty. */
 	credit: string;
 }
 
-// The first is the portrait in the hero.
+// The first is the portrait in the hero; the first two also show on the homepage.
 export const photos: Photo[] = [
+	{
+		src: '/photos/dorien-schrijnemakers-studio.jpg',
+		width: 427,
+		height: 640,
+		caption: { nl: 'Portret, studio', en: 'Portrait, studio', fr: 'Portrait, studio' },
+		// Zoomed from the top left so the face sits in the middle of the arch with room above.
+		heroCrop: { position: '50% 0', zoom: 1.14, origin: '0 0' },
+		credit: ''
+	},
+	{
+		src: '/photos/dorien-schrijnemakers-close-up.jpg',
+		width: 1131,
+		height: 1696,
+		caption: { nl: 'Close-up', en: 'Close-up', fr: 'Gros plan' },
+		credit: ''
+	},
+	{
+		src: '/photos/dorien-schrijnemakers-headshot.jpg',
+		width: 427,
+		height: 640,
+		caption: { nl: 'Headshot, studio', en: 'Headshot, studio', fr: 'Portrait serré, studio' },
+		credit: ''
+	},
+	{
+		src: '/photos/dorien-schrijnemakers-zittend.jpg',
+		width: 1376,
+		height: 2064,
+		caption: { nl: 'Portret, zittend', en: 'Seated portrait', fr: 'Portrait assis' },
+		credit: ''
+	},
+	{
+		src: '/photos/dorien-schrijnemakers-ten-voeten-uit.jpg',
+		width: 1376,
+		height: 2064,
+		caption: { nl: 'Ten voeten uit', en: 'Full length', fr: 'En pied' },
+		credit: ''
+	},
 	{
 		src: '/photos/dorien-schrijnemakers-portret.jpg',
 		width: 960,

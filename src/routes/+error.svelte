@@ -20,7 +20,8 @@
 	}
 	h1 {
 		font-family: var(--display);
-		font-weight: 400;
+		font-weight: 800;
+		letter-spacing: -0.035em;
 		font-size: clamp(80px, 20vw, 220px);
 		line-height: 0.9;
 		color: var(--cobalt);

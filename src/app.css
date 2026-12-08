@@ -1,14 +1,14 @@
-@import '@fontsource/bowlby-one/latin-400.css';
 @import '@fontsource-variable/dm-sans/index.css';
 
 :root {
 	--white: #fffaf0;
 	--cobalt: #2a3bd9;
-	--pink: #ff8db0;
+	--pink: #ffd3df;
+	--rose: #ff8db0;
 	--yellow: #ffd23a;
 	--green: #17a572;
 	--ink: #14133a;
-	--display: 'Bowlby One', Impact, sans-serif;
+	--display: 'DM Sans Variable', system-ui, sans-serif;
 	--body: 'DM Sans Variable', system-ui, sans-serif;
 	--radius: 28px;
 }
@@ -52,9 +52,10 @@ button:focus-visible {
 
 h2 {
 	font-family: var(--display);
-	font-weight: 400;
-	font-size: clamp(38px, 6vw, 84px);
-	line-height: 0.95;
+	font-weight: 800;
+	letter-spacing: -0.035em;
+	font-size: clamp(30px, 4vw, 56px);
+	line-height: 1;
 	margin-bottom: 28px;
 	color: var(--cobalt);
 }
@@ -66,7 +67,7 @@ h2 {
 }
 
 .section {
-	padding-top: 96px;
+	padding-top: 80px;
 	scroll-margin-top: 8px;
 }
 
