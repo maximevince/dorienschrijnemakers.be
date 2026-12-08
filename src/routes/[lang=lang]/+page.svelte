@@ -11,6 +11,13 @@
 	const t = $derived(ui[lang]);
 
 	const categories: Category[] = ['theater', 'tv', 'reclame', 'stem'];
+	// Colour classes instead of category names: ad blockers hide elements with class "reclame".
+	const colour: Record<Category, string> = {
+		theater: 'c-yellow',
+		tv: 'c-green',
+		reclame: 'c-pink',
+		stem: 'c-ink'
+	};
 	let filter = $state<Category | 'all'>('all');
 	// Per category the list keeps its order; "all" mixes the categories, newest first.
 	const byYear = credits.toSorted((a, b) => parseInt(b.year) - parseInt(a.year));
@@ -39,7 +46,7 @@
 
 <div class="tiles">
 	{#each categories as c (c)}
-		<a class="tile {c}" href="#cv" onclick={() => (filter = c)}>
+		<a class="tile {colour[c]}" href="#cv" onclick={() => (filter = c)}>
 			<b>{t.categories[c]}</b>
 			<span>{t.categoryLinks[c]}</span>
 		</a>
@@ -96,7 +103,7 @@
 						<small>{t.director[credit.category]}: {tr(credit.director, lang)}</small>
 					{/if}
 				</div>
-				<span class="tag {credit.category}">{t.categories[credit.category]}</span>
+				<span class="tag {colour[credit.category]}">{t.categories[credit.category]}</span>
 			</li>
 		{/each}
 	</ul>
@@ -227,17 +234,17 @@
 	.tile span {
 		font-weight: 600;
 	}
-	.theater {
+	.c-yellow {
 		background: var(--yellow);
 	}
-	.tv {
+	.c-green {
 		background: var(--green);
 		color: var(--white);
 	}
-	.reclame {
+	.c-pink {
 		background: var(--pink);
 	}
-	.stem {
+	.c-ink {
 		background: var(--ink);
 		color: var(--yellow);
 	}
